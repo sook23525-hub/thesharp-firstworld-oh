@@ -28,6 +28,12 @@
     --gray-deep: #3B424C;
     --line: #ECEDEF;
     --gap: 6px;
+    --navy: #0B1220;
+    --gold: #D4AF37;
+    --gold-soft: #F2D98C;
+    --crimson: #8C0F0A;
+    --topbar-h: 50px;
+    --bottombar-h: 68px;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -55,7 +61,7 @@
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
-    padding: 0 0 28px;
+    padding: calc(var(--topbar-h) + 1px + env(safe-area-inset-top)) 0 calc(var(--bottombar-h) + 1px + env(safe-area-inset-bottom) + 14px);
     display: flex;
     flex-direction: column;
     gap: var(--gap);
@@ -72,60 +78,397 @@
     cursor: zoom-in;
   }
 
-  /* ── 우측 하단 고정 '전화' 직접연결 버튼 ── */
-  .fab-call {
+  /* ── 상단 고정 헤더 바 ── */
+  .topbar {
     position: fixed;
-    right: 16px;
-    bottom: calc(20px + env(safe-area-inset-bottom));
-    z-index: 999;
-    width: 64px;
-    height: 64px;
-    padding: 0;
-    border-radius: 50%;
-    background: linear-gradient(180deg, #D91E12 0%, #C6160A 48%, #B81105 100%);
-    border: 2px solid #FFFFFF;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-    color: #FFFFFF;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1px;
-    line-height: 1;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    background: linear-gradient(180deg, #101A2D 0%, var(--navy) 100%);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.60);
+    box-shadow: 0 2px 12px rgba(6, 10, 20, 0.30);
+    padding-top: env(safe-area-inset-top);
   }
 
-  .fab-call svg {
-    display: block;
+  .topbar-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    height: var(--topbar-h);
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .topbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--gold);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .topbar-brand::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 6px rgba(212, 175, 55, 0.65);
     flex: none;
   }
 
-  .fab-call span {
-    font-size: 14px;
+  .topbar-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 0 2px;
+    color: #F5F2E9;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .topbar-contact svg { display: block; flex: none; color: var(--gold); }
+  .topbar-contact .tc-sep { color: rgba(212, 175, 55, 0.8); font-weight: 700; }
+  .topbar-contact .tc-num { color: var(--gold-soft); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+  .topbar-contact:active { opacity: 0.75; }
+  .topbar-contact:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+  @media (max-width: 359px) {
+    .topbar-brand { font-size: 15px; gap: 5px; }
+    .topbar-contact { font-size: 11.5px; gap: 3px; }
+    .topbar-contact svg { display: none; }
+  }
+
+  /* ── 하단 고정 바 (전화하기 · 문의하기 · 저장) ── */
+  .bottombar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    background: linear-gradient(180deg, #101A2D 0%, var(--navy) 100%);
+    border-top: 1px solid rgba(212, 175, 55, 0.60);
+    box-shadow: 0 -4px 18px rgba(6, 10, 20, 0.32);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .bottombar-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.14fr 1fr;
+    gap: 8px;
+  }
+
+  .bb-btn {
+    min-height: 52px;
+    padding: 0 6px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 15px;
     font-weight: 800;
     letter-spacing: -0.02em;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s ease, filter 0.12s ease;
   }
 
-  .fab-call:active {
-    transform: scale(0.93);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
+  .bb-btn svg { display: block; flex: none; }
+  .bb-btn:active { transform: scale(0.97); filter: brightness(0.94); }
+  .bb-btn:focus-visible { outline: 3px solid rgba(212, 175, 55, 0.85); outline-offset: 2px; }
+
+  .bb-call {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F2EDE1 100%);
+    color: var(--navy);
+    border: 1px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   }
 
-  .fab-call:focus-visible {
-    outline: 3px solid rgba(198, 22, 10, 0.45);
-    outline-offset: 2px;
+  .bb-inquiry {
+    background: linear-gradient(180deg, #A9160F 0%, #861009 56%, #6D0B07 100%);
+    color: #F8E1A0;
+    border: 1px solid var(--gold);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
 
-  /* 데스크톱: 600px 컬럼 바로 바깥 우측 가장자리에 붙임 */
-  @media (min-width: 780px) {
-    .fab-call {
-      right: calc(50% - 372px);
-    }
+  .bb-save {
+    background: linear-gradient(180deg, #263450 0%, #18233A 55%, #111A2C 100%);
+    color: #EAEEF6;
+    border: 1px solid rgba(212, 175, 55, 0.50);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   }
+
+  /* ── 상담 신청 모달 ── */
+  .inq {
+    position: fixed;
+    inset: 0;
+    z-index: 1400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .inq[hidden] { display: none; }
+
+  .inq-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 8, 15, 0.68);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .inq-card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    max-height: calc(100vh - 40px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #FFFFFF;
+    border-radius: 18px;
+    border-top: 4px solid var(--gold);
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(212, 175, 55, 0.28);
+    padding: 24px 22px 20px;
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    outline: none;
+  }
+
+  .inq.open .inq-backdrop { opacity: 1; }
+  .inq.open .inq-card { opacity: 1; transform: none; }
+
+  .inq-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #F1F2F4;
+    color: #3B424C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .inq-close svg { display: block; }
+  .inq-close:active { background: #E4E6EA; }
+  .inq-close:focus-visible { outline: 3px solid rgba(212, 175, 55, 0.75); outline-offset: 2px; }
+
+  .inq-title {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--navy);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .inq-title::before {
+    content: "";
+    width: 5px;
+    height: 20px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--gold) 0%, #B8912A 100%);
+    flex: none;
+  }
+
+  .inq-sub {
+    margin: 7px 0 18px;
+    color: #5A6270;
+    font-size: 13.5px;
+    letter-spacing: -0.01em;
+    line-height: 1.45;
+  }
+
+  .inq-field { margin: 0 0 8px; }
+
+  .inq-input {
+    display: block;
+    width: 100%;
+    height: 50px;
+    padding: 0 14px;
+    border: 1.5px solid #D5D9E0;
+    border-radius: 10px;
+    background: #FAFAF7;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+
+  .inq-input::placeholder { color: #98A0AC; }
+  .inq-input:focus { border-color: var(--navy); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.30); }
+  .inq-input.invalid { border-color: #B3261E; background: #FFF8F7; }
+  .inq-input.invalid:focus { box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.18); }
+
+  .inq-err {
+    margin: 5px 2px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    color: #B3261E;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+
+  .inq-err[hidden] { display: none; }
+  .inq-err::before {
+    content: "!";
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: #B3261E;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 14px;
+    text-align: center;
+  }
+
+  .inq-consent {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    margin: 6px 0 2px;
+    padding: 6px 2px;
+    color: #2B313A;
+    font-size: 13.5px;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .inq-consent input {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: none;
+    width: 21px;
+    height: 21px;
+    margin: 0;
+    border: 1.5px solid #A6ADB8;
+    border-radius: 6px;
+    background: #FFFFFF;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+
+  .inq-consent input:checked { background: var(--navy); border-color: var(--navy); }
+  .inq-consent input:checked::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid var(--gold);
+    border-width: 0 2.4px 2.4px 0;
+    transform: rotate(45deg);
+  }
+  .inq-consent input:focus-visible { outline: 3px solid rgba(212, 175, 55, 0.65); outline-offset: 2px; }
+  .inq-consent.invalid input { border-color: #B3261E; }
+  .inq-consent .req { color: #A10D01; font-weight: 700; font-size: 12px; margin-left: 2px; }
+
+  .inq-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 54px;
+    margin: 10px 0 0;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.80);
+    background: linear-gradient(180deg, #1B2A48 0%, var(--navy) 58%, #070D18 100%);
+    color: #F6DE9A;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(11, 18, 32, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s ease, filter 0.12s ease;
+  }
+
+  .inq-submit svg { display: block; flex: none; }
+  .inq-submit:active { transform: scale(0.985); filter: brightness(1.1); }
+  .inq-submit:focus-visible { outline: 3px solid rgba(212, 175, 55, 0.85); outline-offset: 2px; }
+
+  .inq-note {
+    margin: 12px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #6A7280;
+    font-size: 12.5px;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .inq-note svg { display: block; flex: none; color: #8A6F1F; }
+  .inq-note strong { color: #39414D; font-weight: 700; }
+
+  .inq-direct {
+    margin: 8px 0 0;
+    color: #6A7280;
+    font-size: 12.5px;
+    text-align: center;
+  }
+
+  .inq-direct a {
+    color: var(--navy);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    padding: 4px 2px;
+  }
+
+  .inq-direct a:active { color: var(--crimson); }
 
   /* ── 라이트박스 모달 ── */
   .lb {
@@ -200,13 +543,36 @@
 </head>
 <body>
 
-<!-- 우측 하단 고정 '전화' 직접연결 버튼: 누르면 곧바로 010-2733-1091 전화 연결 -->
-<a class="fab-call" href="tel:010-2733-1091" aria-label="오현주 팀장 직접 전화 연결 010-2733-1091">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
-  </svg>
-  <span>전화</span>
-</a>
+<!-- 상단 고정 헤더 바 -->
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <span class="topbar-brand">더샵 퍼스트월드</span>
+    <a class="topbar-contact" href="tel:010-2733-1091" aria-label="오현주 팀장 전화 연결 010-2733-1091">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+      <span class="tc-name">오현주 팀장</span>
+      <span class="tc-sep" aria-hidden="true">·</span>
+      <span class="tc-num">010-2733-1091</span>
+    </a>
+  </div>
+</header>
+
+<!-- 하단 고정 바: 전화하기 · 문의하기(상담 신청) · 저장(연락처 vCard) -->
+<nav class="bottombar" aria-label="빠른 상담 메뉴">
+  <div class="bottombar-inner">
+    <a class="bb-btn bb-call" href="tel:010-2733-1091" aria-label="오현주 팀장에게 전화하기 010-2733-1091">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+      <span>전화하기</span>
+    </a>
+    <button class="bb-btn bb-inquiry" type="button" id="openInquiry" aria-haspopup="dialog" aria-controls="inqModal">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.5L3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.4 11.5h.01M12.4 11.5h.01M16.4 11.5h.01"/></svg>
+      <span>문의하기</span>
+    </button>
+    <a class="bb-btn bb-save" href="contact.vcf" download="더샵퍼스트월드_오현주팀장.vcf" type="text/vcard" aria-label="오현주 팀장 연락처 저장">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      <span>저장</span>
+    </a>
+  </div>
+</nav>
 
 <main>
   <img class="zoomable" src="assets/hero.jpg" width="1200" height="675" alt="" fetchpriority="high" decoding="async">
@@ -242,6 +608,42 @@
       <path d="M6 6l12 12M18 6L6 18"/>
     </svg>
   </button>
+</div>
+
+<!-- 상담 신청 모달 -->
+<div class="inq" id="inqModal" hidden role="dialog" aria-modal="true" aria-labelledby="inqTitle">
+  <div class="inq-backdrop" id="inqBackdrop"></div>
+  <div class="inq-card" id="inqCard" tabindex="-1">
+    <button class="inq-close" id="inqClose" type="button" aria-label="닫기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 class="inq-title" id="inqTitle">상담 신청</h2>
+    <p class="inq-sub">방문예약 및 문의사항 상담신청하기.</p>
+    <form id="inqForm" novalidate>
+      <div class="inq-field">
+        <input class="inq-input" id="inqName" name="name" type="text" placeholder="성함" aria-label="성함" autocomplete="name" maxlength="30" enterkeyhint="next">
+        <p class="inq-err" id="inqNameErr" role="alert" hidden></p>
+      </div>
+      <div class="inq-field">
+        <input class="inq-input" id="inqPhone" name="phone" type="tel" placeholder="연락처 (예: 010-1234-5678)" aria-label="연락처" autocomplete="tel" inputmode="tel" maxlength="20" enterkeyhint="done">
+        <p class="inq-err" id="inqPhoneErr" role="alert" hidden></p>
+      </div>
+      <label class="inq-consent" id="inqConsentWrap">
+        <input type="checkbox" id="inqConsent" name="consent" aria-label="개인정보 수집 및 이용 동의 (필수)">
+        <span>개인정보 수집 및 이용 동의<span class="req">(필수)</span></span>
+      </label>
+      <p class="inq-err" id="inqConsentErr" role="alert" hidden></p>
+      <button class="inq-submit" id="inqSubmit" type="submit">
+        <span>상담 신청하기</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <p class="inq-note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.5L3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
+      <span>문자 앱이 열리면 <strong>보내기</strong> 버튼을 눌러 주세요.</span>
+    </p>
+    <p class="inq-direct">직접 전화 연결 <a href="tel:010-2733-1091">010-2733-1091</a></p>
+  </div>
 </div>
 
 <script>
@@ -301,6 +703,172 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !lb.hidden) closeLightbox();
+  });
+
+
+  /* ── 상담 신청 모달 ── */
+  var inqModal = document.getElementById('inqModal');
+  var inqBackdrop = document.getElementById('inqBackdrop');
+  var inqCard = document.getElementById('inqCard');
+  var inqOpen = document.getElementById('openInquiry');
+  var inqClose = document.getElementById('inqClose');
+  var inqForm = document.getElementById('inqForm');
+  var inqName = document.getElementById('inqName');
+  var inqPhone = document.getElementById('inqPhone');
+  var inqConsent = document.getElementById('inqConsent');
+  var inqConsentWrap = document.getElementById('inqConsentWrap');
+  var inqNameErr = document.getElementById('inqNameErr');
+  var inqPhoneErr = document.getElementById('inqPhoneErr');
+  var inqConsentErr = document.getElementById('inqConsentErr');
+
+  /* sms: 링크를 클릭할 때 쓰는 숨김 앵커 (화면 밖 배치) */
+  var smsLink = document.createElement('a');
+  smsLink.setAttribute('aria-hidden', 'true');
+  smsLink.tabIndex = -1;
+  smsLink.style.cssText = 'position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;';
+  document.body.appendChild(smsLink);
+
+  /* Android: sms:번호?body=... / iOS: sms:번호&body=... */
+  function buildSmsUrl(name, phone) {
+    var body = '[더샵 퍼스트월드 상담신청]\n성함: ' + name + '\n연락처: ' + phone + '\n방문예약 및 분양조건 문의드립니다.';
+    var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+    return 'sms:01027331091' + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(body);
+  }
+
+  function showInqErr(input, errEl, msg) {
+    if (input) {
+      input.classList.add('invalid');
+      input.setAttribute('aria-invalid', 'true');
+    }
+    errEl.textContent = msg;
+    errEl.hidden = false;
+  }
+
+  function clearInqErr(input, errEl) {
+    if (input) {
+      input.classList.remove('invalid');
+      input.removeAttribute('aria-invalid');
+    }
+    errEl.textContent = '';
+    errEl.hidden = true;
+  }
+
+  var inqLastFocus = null;
+
+  function openInquiry() {
+    inqLastFocus = document.activeElement;
+    inqModal.hidden = false;
+    void inqModal.offsetWidth;
+    inqModal.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    inqCard.focus({ preventScroll: true });
+  }
+
+  function closeInquiry() {
+    inqModal.classList.remove('open');
+    inqModal.hidden = true;
+    if (lb.hidden) {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    }
+    if (inqLastFocus && inqLastFocus.focus) inqLastFocus.focus({ preventScroll: true });
+  }
+
+  inqOpen.addEventListener('click', openInquiry);
+  inqClose.addEventListener('click', closeInquiry);
+  inqBackdrop.addEventListener('click', closeInquiry);
+  inqModal.addEventListener('click', function (e) {
+    if (e.target === inqModal) closeInquiry();
+  });
+
+  inqName.addEventListener('input', function () {
+    if (inqName.value.trim()) clearInqErr(inqName, inqNameErr);
+  });
+  inqPhone.addEventListener('input', function () {
+    if (inqPhone.value.trim()) clearInqErr(inqPhone, inqPhoneErr);
+  });
+  inqConsent.addEventListener('change', function () {
+    if (inqConsent.checked) {
+      inqConsentWrap.classList.remove('invalid');
+      inqConsentErr.textContent = '';
+      inqConsentErr.hidden = true;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (inqModal.hidden) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeInquiry();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    var nodes = inqCard.querySelectorAll('button, input, a[href]');
+    var list = [];
+    for (var i = 0; i < nodes.length; i++) {
+      if (!nodes[i].disabled && nodes[i].offsetParent !== null) list.push(nodes[i]);
+    }
+    if (!list.length) return;
+    var first = list[0];
+    var last = list[list.length - 1];
+    var active = document.activeElement;
+    if (e.shiftKey && (active === first || active === inqCard)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  inqForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = inqName.value.replace(/\s+/g, ' ').trim();
+    var phone = inqPhone.value.trim();
+    var ok = true;
+    var firstBad = null;
+
+    if (!name) {
+      showInqErr(inqName, inqNameErr, '성함을 입력해 주세요.');
+      ok = false;
+      firstBad = firstBad || inqName;
+    } else {
+      clearInqErr(inqName, inqNameErr);
+    }
+
+    var digits = phone.replace(/[^0-9]/g, '');
+    if (!phone) {
+      showInqErr(inqPhone, inqPhoneErr, '연락처를 입력해 주세요.');
+      ok = false;
+      firstBad = firstBad || inqPhone;
+    } else if (digits.length < 9 || digits.length > 12) {
+      showInqErr(inqPhone, inqPhoneErr, '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)');
+      ok = false;
+      firstBad = firstBad || inqPhone;
+    } else {
+      clearInqErr(inqPhone, inqPhoneErr);
+    }
+
+    if (!inqConsent.checked) {
+      inqConsentWrap.classList.add('invalid');
+      inqConsentErr.textContent = '개인정보 수집 및 이용 동의에 체크해 주세요.';
+      inqConsentErr.hidden = false;
+      ok = false;
+      firstBad = firstBad || inqConsent;
+    } else {
+      inqConsentWrap.classList.remove('invalid');
+      inqConsentErr.textContent = '';
+      inqConsentErr.hidden = true;
+    }
+
+    if (!ok) {
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    smsLink.href = buildSmsUrl(name, phone);
+    smsLink.click();
   });
 
 })();
